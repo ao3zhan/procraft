@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用教程 — ProCraft</title>
+  <meta name="description" content="ProCraft 使用教程：从安装、创建画布，到笔刷、图层、颜色、调整、动画、3D 上色与导出，按真实使用顺序整理。">
+  <meta name="keywords" content="ProCraft教程, ProCraft使用教程, 绘画软件教程, 压感笔刷设置, 图层混合, 绘画导出">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://www.procraft.net.cn/docs/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ProCraft">
+  <meta property="og:title" content="ProCraft 使用教程">
+  <meta property="og:description" content="安装、画布、笔刷、图层、调整、动画与导出：一份按真实使用顺序整理的 ProCraft 教程。">
+  <meta property="og:url" content="https://www.procraft.net.cn/docs/">
+  <meta property="og:image" content="https://www.procraft.net.cn/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/procraft-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/img/procraft-180.png">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="read-progress" aria-hidden="true"><span data-read-bar></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.8 18 5.1 18 5.1c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ProCraft 首页">
+        <span class="brand-mark"><img src="../assets/img/procraft-1024.png" width="1024" height="1024" alt=""></span>
+        <span class="brand-name">ProCraft</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        <a href="/#toolkit">工具</a>
+        <a href="/#workflow">工作流</a>
+        <a href="/#platforms">平台支持</a>
+        <a href="/#open-source">开源</a>
+        <a href="/docs/" class="is-current" aria-current="page">使用教程</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-source" href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          GITHUB
+        </a>
+        <a class="btn btn-primary btn-sm" href="/download/">
+          获取 ProCraft
+          <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero" aria-labelledby="docs-title">
+      <div class="wrap docs-hero-inner">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="/">ProCraft</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" aria-current="page">使用教程</span>
+        </nav>
+
+        <div class="docs-hero-grid">
+          <div>
+            <p class="kicker">ProCraft user guide / v1.0 beta</p>
+            <h1 id="docs-title">从第一笔，<br><span class="thin">到第一张作品。</span></h1>
+          </div>
+          <div class="docs-hero-side">
+            <p class="lead">这份教程按真实使用顺序整理：安装、创建画布、认识界面、笔刷、图层、颜色、选择与调整、动画、导出，以及遇到问题时从哪里开始检查。</p>
+            <div class="docs-meta">
+              <span class="accent">适用 v1.0 beta</span>
+              <span>阅读约 12 分钟</span>
+              <span>Android / Windows / Linux / iPad</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="/download/">
+              获取 ProCraft
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs-layout">
+      <article class="docs-article">
+        <div class="docs-lede">
+          <p>教程基于 ProCraft v1.0 beta 的公开说明与实际界面整理。版本更新后，按钮名称或位置可能略有变化；遇到不一致时，以应用内当前界面为准。</p>
+          <p class="note">本页界面截图来自 ProCraft 开源仓库（bearcraft-studios/procraft）。</p>
+        </div>
+
+        <section class="doc-section" id="install">
+          <p class="doc-label">01 / Install</p>
+          <h2>先选对包，<br>再把它装进设备。</h2>
+          <p class="lead">ProCraft 在不同平台使用不同的安装方式。开始之前，先确认设备架构与系统版本。</p>
+
+          <div class="callout note">
+            <strong>安装包统一提供</strong>
+            在项目发布页选择与你设备对应的安装包。本站不提供镜像、破解或代下载服务；安装前请核对系统要求。
+          </div>
+
+          <h3>Android 平板</h3>
+          <ol class="steps">
+            <li>在项目发布页获取与平板架构匹配的安装包。较旧的 32 位设备需要选择对应版本。</li>
+            <li>在系统设置中允许浏览器或文件管理器「安装未知应用」。不同品牌的入口名称略有不同。</li>
+            <li>打开安装包，按提示完成安装。如果系统安全扫描弹出提示，确认文件来自项目发布页后再继续。</li>
+            <li>首次启动时，按系统提示授予文件访问等必要权限。更新版本通常可以直接覆盖安装；重要作品仍建议先导出备份。</li>
+          </ol>
+
+          <h3>Windows</h3>
+          <ol class="steps">
+            <li>普通 PC 选择 x64 版本。只有 ARM 笔记本（例如骁龙平台）才需要 ARM64 版本，否则系统会提示「此应用无法在你的电脑上运行」。</li>
+            <li>使用 <code>.msi</code> 按向导安装，或解压 <code>.zip</code> 后直接运行程序。</li>
+            <li>首次运行时若出现 SmartScreen 提示，确认来源后选择「更多信息 → 仍要运行」。</li>
+          </ol>
+
+          <h3>Linux</h3>
+          <ol class="steps">
+            <li><code>.AppImage</code>：赋予可执行权限后直接运行；<code>.deb</code>：用发行版的软件包工具安装；<code>.tar.gz</code>：解压后运行。</li>
+            <li>视频与 PDF 相关功能依赖系统的 <code>ffmpeg</code> 与 <code>poppler-utils</code>。缺少时先安装这两个组件。</li>
+          </ol>
+
+          <h3 id="ipad">iPad</h3>
+          <ol class="steps">
+            <li>获取 iPad 版本。iPad 不能直接从网页安装应用，需要用 AltStore、SideStore 或 Sideloadly 以你的 Apple ID 签名。</li>
+            <li>AltStore / SideStore：先在电脑或设备上完成工具自身的安装，再在「My Apps」中点击 <strong>+</strong> 选择安装包。Sideloadly：连接 iPad，拖入安装包，输入 Apple ID 后开始签名。</li>
+            <li>首次安装后，按 iPadOS 提示信任开发者；从 iPadOS 16 起，还需要在「设置 → 隐私与安全性」中开启开发者模式。</li>
+            <li>免费 Apple ID 签名的应用有效期为 7 天。AltStore 与 SideStore 可在可达时自动续签；同时最多安装 3 个这类应用。</li>
+          </ol>
+
+          <div class="callout">
+            <strong>未签名安装包</strong>
+            签名与续期由你自己完成。重要作品请在到期前导出，并保留原始安装包，方便重新签名。
+          </div>
+        </section>
+
+        <section class="doc-section" id="first-run">
+          <p class="doc-label">02 / First canvas</p>
+          <h2>打开之后，<br>先建一张画布。</h2>
+          <p class="lead">启动 ProCraft 后看到的是 Gallery。点右上角的 <strong>+</strong>，或屏幕中央的新建提示，选择尺寸与色彩空间。</p>
+
+          <h3>新建画布的预设</h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>预设</th><th>色彩空间</th><th>尺寸</th></tr></thead>
+              <tbody>
+                <tr><td>Screen Size</td><td>P3</td><td>2560 × 1600 px</td></tr>
+                <tr><td>Square</td><td>sRGB</td><td>2048 × 2048 px</td></tr>
+                <tr><td>4K</td><td>sRGB</td><td>4096 × 1714 px</td></tr>
+                <tr><td>A4</td><td>sRGB</td><td>210 × 297 mm</td></tr>
+                <tr><td>4 × 6 Photo</td><td>sRGB</td><td>6 × 4 英寸</td></tr>
+                <tr><td>Paper</td><td>sRGB</td><td>11 × 8.5 英寸</td></tr>
+                <tr><td>Comic</td><td>CMYK</td><td>6 × 9.5 英寸</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>预设只是起点。创建后仍可通过 <strong>Actions → Canvas → Crop &amp; Resize</strong> 调整画布。屏幕观看优先选 sRGB；印刷或漫画输出可以选 CMYK。画布越大、图层越多，对显存和内存的要求越高。</p>
+
+          <h3>Gallery 与作品</h3>
+          <ul class="doc-list">
+            <li>Gallery 用堆栈组织作品，适合按项目或系列整理。</li>
+            <li>可以从文件管理器导入图片，也可以把作品分享为 PNG、JPEG、PSD、PDF、TIFF、GIF 或 MP4。</li>
+            <li>每次创作都会保留延时记录，之后可以导出为视频。</li>
+            <li>作品默认保存在设备本地，不需要账号或云端同步。</li>
+          </ul>
+
+          <div class="callout note">
+            <strong>第一次使用建议</strong>
+            先建一张 2048 × 2048 的 sRGB 画布，试一支压感笔刷，确认笔压、倾斜与撤销都符合预期，再开始正式作品。
+          </div>
+        </section>
+
+        <section class="doc-section" id="interface">
+          <p class="doc-label">03 / Interface</p>
+          <h2>画面很大，<br>工具应该在边上。</h2>
+          <p class="lead">ProCraft 把大部分屏幕留给画布：顶栏放全局工具，左侧放尺寸、透明度与撤销，其余面板按需从右侧展开。</p>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft 画布界面">
+              <img src="../assets/img/canvas.jpg" width="1920" height="1200" alt="ProCraft 画布界面，顶栏包含 Gallery 与工具图标，左侧为笔刷尺寸与透明度滑杆、撤销与重做，中央为落日画作《Dusk》" decoding="async">
+            </button>
+            <figcaption><span>完整的画布界面：顶栏、左侧滑杆，以及几乎全部留给作品的中央区域。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <h3>顶栏</h3>
+          <ul class="doc-list">
+            <li><strong>Gallery</strong>：返回作品列表。</li>
+            <li><strong>操作与工具</strong>：左侧图标依次进入 Actions、笔刷、选择与变换等工具；进入某种模式后，顶部会出现对应的工具栏。</li>
+            <li><strong>右侧图标</strong>：快速切换画笔、橡皮、涂抹、图层面板与颜色面板。</li>
+          </ul>
+
+          <h3>左侧滑杆</h3>
+          <p>上方控制笔刷尺寸，下方控制不透明度。最下方是撤销与重做。画布全屏时，这些控件会自动收起，把空间留给画面。</p>
+
+          <h3>画布手势</h3>
+          <ul class="doc-list">
+            <li>双指捏合缩放、双指旋转画布。</li>
+            <li>快速适配画布，让整张作品回到视野。</li>
+            <li>双指或三指轻点执行快捷动作。</li>
+            <li>滑动可以清空当前图层；具体手势与触发方式可在偏好设置中查看。</li>
+          </ul>
+
+          <div class="callout note">
+            <strong>先熟悉撤销</strong>
+            手指与笔交替操作时，误触很常见。确认撤销按钮的位置，比记住所有手势更重要。
+          </div>
+        </section>
+
+        <section class="doc-section" id="brushes">
+          <p class="doc-label">04 / Brushes</p>
+          <h2>十一组笔刷，<br>每一支都能改。</h2>
+          <p class="lead">点击画笔图标打开 Brush Library。左侧是笔刷组，右侧是组内笔刷，每支笔都带一条预览笔迹。</p>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft 笔刷库">
+              <img src="../assets/img/brushes.jpg" width="1920" height="1200" alt="ProCraft 笔刷库面板，左侧列出 Sketching、Inking、Drawing、Painting、Watercolour、Calligraphy、Airbrushing、Spray Paint、Charcoals、Textures、Abstract 十一组笔刷，右侧为笔刷预览" decoding="async">
+            </button>
+            <figcaption><span>Brush Library：十一组自研笔刷，选中组后可在右侧直接试看笔迹。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <h3>笔刷库</h3>
+          <p>内置组包括素描、勾线、绘画、上色、水彩、书法、喷枪、喷漆、炭笔、纹理与抽象。选择笔刷后，用左侧滑杆调整尺寸与不透明度；支持压感与倾斜的设备会自动使用这些输入。</p>
+
+          <h3>Brush Studio</h3>
+          <p>点笔刷旁的设置入口进入 Brush Studio。它不是几个滑杆，而是一整套可以逐层拆开的笔刷结构：</p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>分组</th><th>可以调整什么</th></tr></thead>
+              <tbody>
+                <tr><td>笔迹</td><td>Stroke path、Stabilization、Taper：笔迹如何跟随、稳定与收锋。</td></tr>
+                <tr><td>形状与纹理</td><td>Shape、Grain：笔尖形状、纸纹与颗粒来源。</td></tr>
+                <tr><td>表现</td><td>Rendering、Wet Mix、Color dynamics：渲染方式、湿画混合与颜色变化。</td></tr>
+                <tr><td>输入</td><td>Dynamics、Stylus：压感、倾斜、方位角与笔杆旋转。</td></tr>
+                <tr><td>其他</td><td>Properties、Materials、Preview、About this brush：材质、预览与说明。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft Brush Studio">
+              <img src="../assets/img/studio.jpg" width="1920" height="1200" alt="ProCraft Brush Studio 界面，左侧为笔刷参数导航，中间为形状来源与输入方式，右侧 Drawing Pad 上有一道压感试笔" decoding="async">
+            </button>
+            <figcaption><span>Brush Studio：改完参数，直接在右侧 Drawing Pad 上试笔，满意后再保存。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <h3>导入笔刷</h3>
+          <p>可以从文件管理器用 ProCraft 打开笔刷文件，也可以在 Brush Library 中点击 <strong>+ → Add from File</strong>。</p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>格式</th><th>来源</th><th>处理方式</th></tr></thead>
+              <tbody>
+                <tr><td><code>.brush</code> / <code>.brushset</code> / <code>.brushlibrary</code></td><td>ProCraft</td><td>原样读取，所有设置保留。</td></tr>
+                <tr><td><code>.abr</code></td><td>Photoshop</td><td>笔尖、纹理与动态转换为 ProCraft 笔刷。</td></tr>
+                <tr><td><code>.gbr</code> / <code>.gih</code> / <code>.vbr</code></td><td>GIMP</td><td>笔尖或生成式笔刷形状转换为 ProCraft 笔刷。</td></tr>
+                <tr><td><code>.kpp</code> / <code>.bundle</code></td><td>Krita</td><td>转换为基础笔刷；要按 Krita 的方式绘制，需要开启 Krita brushes 插件引擎。</td></tr>
+                <tr><td><code>.sut</code> / <code>.sutg</code></td><td>Clip Studio Paint</td><td>转换为 ProCraft 笔刷；加密纹理使用预览图。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>插件默认关闭</strong>
+            需要 Krita 笔刷引擎时，到 <strong>Prefs → Plugins</strong> 手动开启。插件关闭后，其改动会被撤销。
+          </div>
+        </section>
+
+        <section class="doc-section" id="layers">
+          <p class="doc-label">05 / Layers</p>
+          <h2>让每一层，<br>只负责一件事。</h2>
+          <p class="lead">图层是 ProCraft 里最值得花时间的部分。背景、人物、光效、文字各占一层，修改时就不必重画整张图。</p>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft 图层面板">
+              <img src="../assets/img/layers.jpg" width="1920" height="1200" alt="ProCraft 图层面板叠加在落日画面上，显示七个图层、混合模式字母、可见性开关与图层缩略图" decoding="async">
+            </button>
+            <figcaption><span>Layers 面板：缩略图、混合模式、可见性与背景颜色都集中在这里。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <h3>常用操作</h3>
+          <ul class="doc-list">
+            <li><strong>新建与重排</strong>：添加图层、拖动调整顺序，或把相关图层放进同一个组。</li>
+            <li><strong>透明度与混合模式</strong>：用面板顶部的混合模式字母切换；每层可以独立设置不透明度。</li>
+            <li><strong>Alpha 锁定</strong>：锁定后只能在已有像素上绘画，适合给线稿或色块改色。</li>
+            <li><strong>剪贴蒙版</strong>：让上层只显示在下方图层的范围内。</li>
+            <li><strong>蒙版</strong>：用黑白控制显隐，不必破坏原始像素。</li>
+            <li><strong>合并与参考层</strong>：完成后合并；需要描摹时，把参考图放在单独的参考层上。</li>
+          </ul>
+
+          <h3>图层很多时</h3>
+          <p>ProCraft 会把超出 GPU 常驻容量的图层压缩保存在内存中，需要时再解压。这让数百层的作品依然可以打开和继续绘制，但首次切换到大图层时可能会有短暂等待。</p>
+
+          <div class="callout note">
+            <strong>命名图层</strong>
+            十个叫「Layer 7」的图层，比十个有名字的图层难找得多。完成一个元素后顺手改名，后面会省下很多时间。
+          </div>
+        </section>
+
+        <section class="doc-section" id="colour">
+          <p class="doc-label">06 / Colour</p>
+          <h2>把颜色，<br>拖到画布上。</h2>
+          <p class="lead">颜色面板提供五种取色方式。它们不是五个主题，而是五种思考颜色的方式。</p>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft 颜色面板">
+              <img src="../assets/img/colour.jpg" width="1920" height="1200" alt="ProCraft Colors 面板的 Disc 标签页，包含色相环、饱和度与明度圆盘、基础色板与 Disc、Classic、Harmony、Value、Palettes 五个标签" decoding="async">
+            </button>
+            <figcaption><span>Disc：色相环负责色相，内圈负责饱和度与明度，下方是当前色板与历史。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <ul class="doc-list">
+            <li><strong>Disc</strong>：色相环 + 饱和度 / 明度圆盘，适合快速探索。</li>
+            <li><strong>Classic</strong>：经典方块取色，直接拖拽定位。</li>
+            <li><strong>Harmony</strong>：按色彩关系生成搭配，适合确定主色之后的扩展。</li>
+            <li><strong>Value</strong>：专注明度，支持输入十六进制色值。</li>
+            <li><strong>Palettes</strong>：保存与复用调色板，让一个系列保持统一。</li>
+          </ul>
+
+          <h3>ColorDrop 与吸管</h3>
+          <p>把当前颜色从颜色面板拖到画布上松开，即可填充目标区域。需要取色时使用吸管，从画布任意位置取样；最近使用的颜色会留在历史记录中，方便来回比较。</p>
+
+          <div class="callout note">
+            <strong>先定黑白</strong>
+            如果一张画在去掉颜色后仍然成立，上色会容易得多。用 Value 标签检查明度关系，再回到色盘。
+          </div>
+        </section>
+
+        <section class="doc-section" id="adjust">
+          <p class="doc-label">07 / Select &amp; adjust</p>
+          <h2>改一部分，<br>而不是整张重来。</h2>
+          <p class="lead">选择决定「改哪里」，变换决定「放在哪」，调整决定「变成什么样」。三者配合，能完成大部分后期工作。</p>
+
+          <h3>选择</h3>
+          <p>支持自动选择、自由选择、矩形与椭圆选择，并可设置羽化。选择后可以加选、减选，或清除选区。自动选择适合主体边缘清晰的图像，自由选择适合手绘轮廓。</p>
+
+          <h3>变换</h3>
+          <p>进入变换后，可以使用自由变换、等比、扭曲与网格变形；工具栏还提供高级网格、水平 / 垂直翻转、旋转 45°、适配画布、双线性插值与重置。开启吸附后，元素更容易对齐画布或其他参考线。</p>
+
+          <div class="doc-figure-pair">
+            <figure class="doc-figure">
+              <button class="zoom" type="button" data-zoom aria-label="放大查看色相饱和度调整">
+                <img src="../assets/img/adjust.jpg" width="1920" height="1200" alt="ProCraft 的色相、饱和度与明度调整面板叠加在落日画面上，天空被改为蓝粉色调，底部为三条实时滑杆" decoding="async">
+              </button>
+              <figcaption><span>Hue / Saturation / Brightness 实时调整。</span><span class="zoom-hint">放大</span></figcaption>
+            </figure>
+            <figure class="doc-figure">
+              <button class="zoom" type="button" data-zoom aria-label="放大查看变换工具">
+                <img src="../assets/img/transform.jpg" width="1920" height="1200" alt="ProCraft 的 Warp 变换工具，太阳图层上覆盖网格与控制点，底部为 Freeform、Uniform、Distort、Warp 与翻转、旋转等操作" decoding="async">
+              </button>
+              <figcaption><span>Warp：用网格把太阳放到想要的位置。</span><span class="zoom-hint">放大</span></figcaption>
+            </figure>
+          </div>
+
+          <h3>调整</h3>
+          <p>可用的调整包括色相 / 饱和度 / 明度、色彩平衡、曲线、渐变映射、模糊、噪点、锐化、泛光、故障、半调、色差、液化与克隆。它们可以作用于当前图层，也可以作为可绘制调整直接画在画布上。</p>
+
+          <div class="callout">
+            <strong>先复制图层</strong>
+            想保留原图时，先复制图层再做调整；需要对比时，关闭调整层或降低不透明度即可。
+          </div>
+        </section>
+
+        <section class="doc-section" id="animation">
+          <p class="doc-label">08 / Animation &amp; beyond</p>
+          <h2>让画布，<br>再多一点时间。</h2>
+          <p class="lead">动画辅助、页面辅助与绘图辅助都放在 Actions 的 Canvas 标签下。它们不会改变绘画方式，只是给画布加上时间、分页或透视的参考。</p>
+
+          <figure class="doc-figure">
+            <button class="zoom" type="button" data-zoom aria-label="放大查看 ProCraft Actions 面板">
+              <img src="../assets/img/actions.jpg" width="1920" height="1200" alt="ProCraft Actions 面板的 Canvas 标签，包含 Crop & Resize、Animation Assist、Page Assist、Drawing Guide、Reference 开关，以及翻转和画布信息" decoding="async">
+            </button>
+            <figcaption><span>Actions → Canvas：裁切、动画、页面、绘图辅助与参考窗口都在这里。</span><span class="zoom-hint">点击放大</span></figcaption>
+          </figure>
+
+          <h3>Animation Assist</h3>
+          <p>开启后，画布会进入逐帧绘制的辅助模式。按当前界面添加帧、切换帧并播放预览；完成后可导出 GIF 或 MP4。建议先用小画布测试帧数与节奏，再放大到正式尺寸。</p>
+
+          <h3>Page Assist</h3>
+          <p>为漫画或分镜准备页面辅助，在同一张项目里管理多页内容。适合需要反复调整阅读顺序的草稿阶段。</p>
+
+          <h3>绘图辅助与参考</h3>
+          <ul class="doc-list">
+            <li><strong>Drawing Guide</strong>：支持 2D、等距、透视与对称等辅助方式，可从 Edit Drawing Guide 进入详细设置。</li>
+            <li><strong>Reference</strong>：把参考图放在独立窗口中，缩放画布时不会跟着移动。</li>
+            <li><strong>形状与文字</strong>：形状会自动吸附成干净的几何轮廓；文字作为独立图层添加。</li>
+          </ul>
+
+          <h3>3D 上色</h3>
+          <p>3D 上色仍在开发中，方向包括 OBJ 与 USDZ 模型、贴图集、在网格表面直接绘画，以及灯光与环境。它目前不是稳定功能，实际入口与可用范围以当前版本为准。</p>
+
+          <div class="callout">
+            <strong>Beta 功能</strong>
+            3D 上色、插件与部分桌面功能仍在推进。遇到界面变化或功能缺失时，先确认版本，再查看 GitHub 的更新说明。
+          </div>
+        </section>
+
+        <section class="doc-section" id="export">
+          <p class="doc-label">09 / Export</p>
+          <h2>把作品带走，<br>按你需要的方式。</h2>
+          <p class="lead">在 Actions 中打开 Share，选择格式与质量。不同格式保留的信息不同，导出前先想清楚文件接下来要去哪里。</p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>格式</th><th>适合</th><th>会保留什么</th></tr></thead>
+              <tbody>
+                <tr><td>PNG</td><td>网页、继续编辑、透明背景</td><td>无损像素与透明度</td></tr>
+                <tr><td>JPEG</td><td>分享、照片类作品</td><td>较小体积，有压缩</td></tr>
+                <tr><td>PSD</td><td>交给 Photoshop 或继续分层编辑</td><td>图层结构</td></tr>
+                <tr><td>PDF</td><td>打印、排版、发送</td><td>页面尺寸与矢量文字</td></tr>
+                <tr><td>TIFF</td><td>印刷与归档</td><td>高质量像素</td></tr>
+                <tr><td>GIF</td><td>短动画、循环图</td><td>帧序列与循环</td></tr>
+                <tr><td>MP4</td><td>视频分享、延时记录</td><td>视频与时间轴</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>延时记录</h3>
+          <p>ProCraft 会为每件作品保留延时记录，可以导出为视频。画一张复杂的作品时，这段记录往往比最终图更能说明过程。</p>
+
+          <h3>Linux 上的视频与 PDF</h3>
+          <p>Linux 版本使用系统的 <code>ffmpeg</code> 与 <code>poppler-utils</code> 处理视频和 PDF。如果导出失败，先在终端确认这两个命令可用，再重启 ProCraft。</p>
+
+          <h3>备份</h3>
+          <ul class="doc-list">
+            <li>重要作品至少保留一份分层导出（PSD）和一份通用图片（PNG）。</li>
+            <li>升级系统、换设备或重新签名 iPad 应用之前，先导出作品。</li>
+            <li>ProCraft 不依赖账号或云端，备份位置由你决定。</li>
+          </ul>
+
+          <div class="callout note">
+            <strong>导出前检查</strong>
+            画布尺寸、色彩空间与图层可见性。尤其是 CMYK 作品，导出的颜色可能与屏幕预览不同。
+          </div>
+        </section>
+
+        <section class="doc-section" id="troubleshooting">
+          <p class="doc-label">10 / Troubleshooting</p>
+          <h2>遇到问题，<br>从这里开始检查。</h2>
+          <p class="lead">大多数问题来自安装包、系统权限或缺少依赖。按下面的顺序逐项排查，通常能最快定位。</p>
+
+          <h3>Android 提示无法安装</h3>
+          <p>确认获取的是可安装的应用文件，而不是压缩包；在系统设置中允许当前来源安装未知应用；如果设备是 32 位，选择对应的 32 位版本。仍有问题时，删除旧安装包，重新获取并核对文件大小。</p>
+
+          <h3>Windows 提示「此应用无法在你的电脑上运行」</h3>
+          <p>这是架构不匹配。普通 PC 选择 x64；只有 ARM 笔记本才使用 ARM64 包。也可以检查系统设置中的「系统类型」确认架构。</p>
+
+          <h3>Linux 导出视频或 PDF 失败</h3>
+          <p>安装 <code>ffmpeg</code> 与 <code>poppler-utils</code>，确认命令在终端中可用，然后重启 ProCraft。部分发行版需要额外安装编码器包。</p>
+
+          <h3>iPad 上的应用过期</h3>
+          <p>免费 Apple ID 的签名有效期为 7 天。用同一工具重新签名安装；AltStore 与 SideStore 可在可达时自动续签。重新签名前先导出重要作品。</p>
+
+          <h3>笔刷导入没有反应</h3>
+          <p>确认文件扩展名受支持；Krita 的 <code>.kpp</code> / <code>.bundle</code> 需要在 Prefs → Plugins 中开启 Krita brushes 引擎；部分加密笔刷只会导入预览图。导入后到 Brush Library 对应分组中查找。</p>
+
+          <h3>大画布卡顿</h3>
+          <p>关闭其他占用显存的应用；降低画布尺寸或合并已完成图层；更新显卡驱动。桌面端可以检查是否误用了集成显卡；Android 平板可以尝试关闭省电模式。</p>
+
+          <h3>如何更新</h3>
+          <p>Android 通常可以直接覆盖安装新版安装包；桌面端安装新版或替换便携版文件；iPad 需要重新签名安装。更新前先导出作品，避免意外丢失。</p>
+
+          <div class="callout">
+            <strong>提交问题时</strong>
+            附上设备型号、系统版本、ProCraft 版本、复现步骤、截图或录屏。桌面端还可以说明显卡型号与驱动版本。信息越完整，问题越容易被定位。
+          </div>
+        </section>
+
+        <section class="doc-section" id="feedback">
+          <p class="doc-label">11 / Contribute</p>
+          <h2>这是一间<br>开着门的画室。</h2>
+          <p class="lead">ProCraft 以 MIT 或 Apache-2.0 许可开源。你可以提交问题、改进代码、补充翻译，或把自己制作的笔刷分享出来。</p>
+          <ul class="doc-list">
+            <li>在 <a href="https://github.com/bearcraft-studios/procraft/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 报告问题或提出建议。</li>
+            <li>在仓库中查看构建说明，自行编译 Android、桌面或 iPad 版本。</li>
+            <li>阅读 <a href="https://github.com/bearcraft-studios/procraft#license" target="_blank" rel="noopener noreferrer">许可说明</a>，确认二次分发与修改的条款。</li>
+          </ul>
+
+          <div class="docs-end">
+            <p class="kicker">Keep painting</p>
+            <h2>现在，回到那张空白画布。</h2>
+            <p>回到首页看看 ProCraft 的笔刷、图层与工作流，或前往 GitHub 了解最新版本。</p>
+            <div class="docs-end-actions">
+              <a class="btn btn-light" href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">查看开源仓库 <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+              <a class="btn btn-outline" href="/">返回首页 <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+
+          <div class="doc-pager">
+            <a class="doc-pager-link" href="/">
+              <span>Back to home</span>
+              <strong>← 返回 ProCraft 首页</strong>
+            </a>
+            <a class="doc-pager-link next" href="#install">
+              <span>Restart guide</span>
+              <strong>从安装重新开始 ↑</strong>
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <aside class="docs-aside" aria-label="教程目录">
+        <div class="docs-toc" data-toc>
+          <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-nav">
+            教程目录
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <p class="toc-title">Contents / 11 chapters</p>
+          <nav class="toc-nav" id="toc-nav" aria-label="本页章节">
+            <a href="#install"><span class="n">01</span>安装 ProCraft</a>
+            <a href="#first-run"><span class="n">02</span>第一次打开</a>
+            <a href="#interface"><span class="n">03</span>认识界面</a>
+            <a href="#brushes"><span class="n">04</span>笔刷与 Brush Studio</a>
+            <a href="#layers"><span class="n">05</span>图层与混合</a>
+            <a href="#colour"><span class="n">06</span>颜色</a>
+            <a href="#adjust"><span class="n">07</span>选择、变换与调整</a>
+            <a href="#animation"><span class="n">08</span>动画、辅助与 3D</a>
+            <a href="#export"><span class="n">09</span>导出与备份</a>
+            <a href="#troubleshooting"><span class="n">10</span>常见问题排查</a>
+            <a href="#feedback"><span class="n">11</span>反馈与参与</a>
+          </nav>
+          <div class="toc-help">
+            <h3>需要帮助？</h3>
+            <p>附上设备、系统版本与复现步骤，在 GitHub Issues 中提问。</p>
+            <a href="https://github.com/bearcraft-studios/procraft/issues" target="_blank" rel="noopener noreferrer">打开 Issues <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="ProCraft 首页">
+            <span class="brand-mark"><img src="../assets/img/procraft-1024.png" width="1024" height="1024" alt=""></span>
+            <span class="brand-name">ProCraft</span>
+          </a>
+          <p>为触控笔而生的开源绘画工作室。Rust 引擎，GPU 渲染，把画布带到 Android 平板、Windows、Linux 与 iPad。</p>
+          <span class="footer-status"><span class="dot" aria-hidden="true"></span>v1.0 beta · open source</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="/#toolkit">工具</a></li>
+            <li><a href="/#workflow">工作流</a></li>
+            <li><a href="/#platforms">平台支持</a></li>
+            <li><a href="/docs/#install">安装步骤</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="/docs/">使用教程</a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft/issues" target="_blank" rel="noopener noreferrer">问题反馈 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft#license" target="_blank" rel="noopener noreferrer">开源许可 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="/#why">为什么是 ProCraft</a></li>
+            <li><a href="/#open-source">引擎与架构</a></li>
+            <li><a href="/#faq">常见问题</a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">项目仓库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ProCraft · 本站用于 ProCraft 的介绍与使用说明。ProCraft 为独立开源项目，与 Apple、Google、Adobe 等无官方关联。界面截图与《Dusk》作品来自 ProCraft 开源仓库。</p>
+        <p class="footer-legal">Made with rust + wgpu<br>www.procraft.net.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+
+  <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭预览">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+  </dialog>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</body>
+</html>

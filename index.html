@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProCraft — 为触控笔而生的开源绘画工作室</title>
+  <meta name="description" content="ProCraft 是一款为触控笔而生的开源绘画应用。自研 Rust 引擎与 GPU 渲染器，提供压感笔刷、图层混合、调整、动画与 3D 上色，支持 Android 平板、Windows、Linux 和 iPad，也适合插画、漫画与概念设计。">
+  <meta name="keywords" content="ProCraft, ProCraft绘画软件, 开源绘画软件, 触控笔绘画, 压感笔刷, 安卓平板绘画, iPad绘画软件, 数字绘画工具">
+  <meta name="theme-color" content="#070f1d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://www.procraft.net.cn/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ProCraft">
+  <meta property="og:title" content="ProCraft — 把画室，装进屏幕。">
+  <meta property="og:description" content="为触控笔而生的开源绘画工作室。Rust 引擎，GPU 渲染，Android 平板、Windows、Linux 与 iPad。">
+  <meta property="og:url" content="https://www.procraft.net.cn/">
+  <meta property="og:image" content="https://www.procraft.net.cn/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/procraft-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/procraft-180.png">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.8 18 5.1 18 5.1c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5 19 9M4 20c2.6.1 4.6-.8 5.6-2.2.6-.9.7-2 .3-3l7.7-7.7a2.1 2.1 0 0 0-3-3L6.9 11.8c-1-.4-2.1-.3-3 .3C2.5 13.1 1.7 15 2 17.6 2.2 19 3 20 4 20Z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3M9.5 9.5h5v5h-5z"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+      <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M19 3v4M17 5h4M5 21v-4M3 19h4M19 21v-4M17 19h4"/><rect x="8" y="8" width="8" height="8" rx=".5"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 9h5M2 15h5M17 9h5M17 15h5"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M7 8h10v3a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5V8ZM12 16v6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4L12 2Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ProCraft 首页">
+        <span class="brand-mark"><img src="assets/img/procraft-1024.png" width="1024" height="1024" alt=""></span>
+        <span class="brand-name">ProCraft</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        <a href="#toolkit">工具</a>
+        <a href="#workflow">工作流</a>
+        <a href="#platforms">平台</a>
+        <a href="#open-source">开源</a>
+        <a href="/docs/">教程</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-source" href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm" href="/download/">
+          获取 ProCraft
+          <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Open-source painting studio</span>
+            <span class="badge-sep" aria-hidden="true">/</span>
+            <span>v1.0 beta</span>
+          </div>
+
+          <h1 id="hero-title" class="reveal" style="--d:.04s">把画室，<br><span class="grad">装进屏幕。</span></h1>
+
+          <p class="hero-lede reveal" style="--d:.1s">ProCraft 是一款为触控笔而生的开源绘画工作室。自研 Rust 引擎与 GPU 渲染器，让压感笔刷、图层、调整、动画与 3D 上色，在你的每一块屏幕上保持同一种手感。</p>
+
+          <div class="hero-actions reveal" style="--d:.15s">
+            <a class="btn btn-primary btn-lg" href="/download/">
+              获取 ProCraft
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="/docs/">
+              阅读使用教程
+              <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero-trust reveal" style="--d:.2s" aria-label="产品要点">
+            <li>MIT / Apache-2.0</li>
+            <li>本地运行</li>
+            <li>无订阅</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage reveal" style="--d:.1s">
+          <div class="stage-orbit" aria-hidden="true"></div>
+
+          <div class="app-window">
+            <div class="window-top">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-title">ProCraft / Dusk</span>
+              <span class="window-meta">1920 × 1200</span>
+            </div>
+            <img src="assets/img/canvas.jpg" width="1920" height="1200" alt="ProCraft 画布界面，展示用笔刷绘制的紫色落日风景《Dusk》，顶部为工具栏，左侧为笔刷尺寸与撤销控制" fetchpriority="high" decoding="async">
+          </div>
+
+          <figure class="stage-panel">
+            <img src="assets/img/brushes.jpg" width="1920" height="1200" alt="ProCraft 笔刷库面板，列出素描、勾线、绘画、水彩、书法、喷枪、喷漆、炭笔、纹理与抽象等笔刷组" decoding="async">
+            <figcaption><span>Brush Library</span><span>11 sets</span></figcaption>
+          </figure>
+
+          <div class="chip-rust">
+            <span>RUST + wgpu</span>
+            <small>自研引擎</small>
+          </div>
+
+          <div class="chip-fps" aria-hidden="true">
+            <strong>4</strong>
+            <span>Platforms</span>
+          </div>
+
+          <span class="stage-index" aria-hidden="true">01 / Dusk</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="manifesto-grid">
+          <div class="manifesto-head reveal">
+            <p class="kicker">01 / 为什么是 ProCraft</p>
+            <h2 id="why-title">不是把桌面软件<br>搬上平板，<br><span class="accent">而是为笔，<br>重新造一间画室。</span></h2>
+          </div>
+
+          <div class="manifesto-body reveal" style="--d:.08s">
+            <p class="lead">很多绘画应用在功能表上看起来相似。ProCraft 的差别，藏在每一次落笔的延迟、每一层混合计算的方式，以及你是否真的<em>拥有它</em>。</p>
+            <p>我们从零写下引擎：Rust 负责文档、笔刷、笔迹与合成，wgpu 把图层交给 GPU；Android 使用 Kotlin 与 Jetpack Compose，桌面使用 egui，iPad 使用 SwiftUI。界面不同，笔下的画布是同一个。</p>
+            <p>它不要求订阅，也不把你的作品锁在云端。安装包属于你，源文件属于你，工程代码公开在 GitHub 上。</p>
+          </div>
+        </div>
+
+        <dl class="stats reveal">
+          <div class="stat"><dt>Platforms</dt><dd><b>4</b><span>Android / Windows / Linux / iPad</span></dd></div>
+          <div class="stat"><dt>Brush sets</dt><dd><b>11</b><span>从素描、水彩到抽象纹理</span></dd></div>
+          <div class="stat"><dt>Layers</dt><dd><b>100<sup>+</sup></b><span>超出显存的部分压缩保存</span></dd></div>
+          <div class="stat"><dt>Subscription</dt><dd><b>0</b><span>MIT OR Apache-2.0 开源</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section tools" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <div class="reveal">
+            <p class="kicker">02 / 工具链</p>
+            <h2 class="display" id="toolkit-title">每一笔，<br>都有可以拆开的理由。</h2>
+          </div>
+          <p class="section-note reveal" style="--d:.08s">从笔尖形状、纸纹、湿画混合，到图层的混合模式与调整栈，ProCraft 把绘画拆成可以被理解、被调整的参数。你可以接受默认值，也可以把每一个都打开。</p>
+        </div>
+
+        <div class="bento">
+          <article class="tool tool-a reveal">
+            <div class="tool-media">
+              <img src="assets/img/studio.jpg" width="1920" height="1200" alt="ProCraft Brush Studio 界面，左侧为笔刷参数列表，中间为形状来源与输入方式，右侧 Drawing Pad 上有一道压感试笔" decoding="async">
+            </div>
+            <div class="tool-body">
+              <div class="tool-top"><span>Brush Studio</span><span class="num">01</span></div>
+              <h3>笔刷，不只是预设。</h3>
+              <p>形状、颗粒、笔迹路径、稳定器、收锋、湿画混合、颜色动态与压感曲线——每个参数都能打开、重写，再用 Drawing Pad 当场试笔。</p>
+              <ul class="tool-tags">
+                <li>压感 / 倾斜</li>
+                <li>湿画混合</li>
+                <li>11 组笔刷</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool tool-b reveal" style="--d:.06s">
+            <div class="tool-media">
+              <img src="assets/img/layers.jpg" width="1920" height="1200" alt="ProCraft 图层面板叠加在落日画面上，显示七个图层、混合模式字母、可见性与图层缩略图" decoding="async">
+            </div>
+            <div class="tool-body">
+              <div class="tool-top"><span>Layers</span><span class="num">02</span></div>
+              <h3>图层，多到不必省。</h3>
+              <p>混合模式、透明度、Alpha 锁定、剪贴蒙版、蒙版和组。超出 GPU 常驻的图层会压缩保存，数百层的作品也能打开、继续画。</p>
+              <ul class="tool-tags">
+                <li>组 / 蒙版</li>
+                <li>混合模式</li>
+                <li>压缩存储</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool tool-c reveal">
+            <div class="tool-media">
+              <img src="assets/img/colour.jpg" width="1920" height="1200" alt="ProCraft 颜色面板的色盘标签页，包含色相环、饱和度与明度圆盘、基础色板以及五种取色方式" decoding="async">
+            </div>
+            <div class="tool-body">
+              <div class="tool-top"><span>Colour</span><span class="num">03</span></div>
+              <h3>颜色，可以很直觉。</h3>
+              <p>色盘、经典、调和、明度与调色板五种取色方式。把颜色拖到画布即可填充，吸管与历史记录随手可用。</p>
+              <ul class="tool-tags">
+                <li>ColorDrop</li>
+                <li>色盘 / 调和</li>
+                <li>历史记录</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool tool-d reveal" style="--d:.06s">
+            <div class="tool-media">
+              <img src="assets/img/adjust.jpg" width="1920" height="1200" alt="ProCraft 色相、饱和度与明度调整界面，落日天空变成蓝粉色调，底部为三条实时调整滑杆" decoding="async">
+            </div>
+            <div class="tool-body">
+              <div class="tool-top"><span>Adjustments</span><span class="num">04</span></div>
+              <h3>调整，留在图层上。</h3>
+              <p>色相饱和度、色彩平衡、曲线、渐变映射、模糊、噪点、锐化、泛光、故障、半调、色差、液化与克隆。实时预览，也可以直接画在图层上。</p>
+              <ul class="tool-tags">
+                <li>实时预览</li>
+                <li>可绘制调整</li>
+                <li>13 种以上</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="micro-features reveal">
+          <div class="micro">
+            <span class="micro-icon"><svg class="icon" aria-hidden="true"><use href="#i-select"/></svg></span>
+            <h4>选择与变换</h4>
+            <p>自动、自由、矩形与椭圆选择，带羽化；自由变换、等比、扭曲与网格变形，配合吸附对齐。</p>
+          </div>
+          <div class="micro">
+            <span class="micro-icon"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg></span>
+            <h4>动画与分镜</h4>
+            <p>Animation Assist 与 Page Assist，让逐帧动画和漫画分页留在同一张画布上。</p>
+          </div>
+          <div class="micro">
+            <span class="micro-icon"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
+            <h4>3D 上色 <span class="beta-dot">beta</span></h4>
+            <p>OBJ 与 USDZ 模型、贴图集、在网格上直接绘画，以及灯光与环境；功能仍在持续开发。</p>
+          </div>
+          <div class="micro">
+            <span class="micro-icon"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></span>
+            <h4>插件</h4>
+            <p>导入 <code>.procraft-plugin</code>，加载 WGSL 滤镜或沙箱 WebAssembly；默认关闭，按需开启。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="flow-head">
+          <div class="reveal">
+            <p class="kicker">03 / 工作流</p>
+            <h2 id="workflow-title">从第一笔，<br>到<span class="accent">最后一帧。</span></h2>
+          </div>
+          <p class="flow-note reveal" style="--d:.08s">不必在几个软件之间搬运文件。起稿、铺色、调整、交付，都在同一张画布上完成。需要时，再把图层、动画或延时记录带走。</p>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-step reveal">
+            <span class="step-num">01</span>
+            <h3>起稿</h3>
+            <p>从素描、墨线或一支压感笔开始。稳定器与收锋让线条跟随手感，而不是替你做决定。</p>
+          </div>
+          <div class="flow-step reveal" style="--d:.05s">
+            <span class="step-num">02</span>
+            <h3>铺色</h3>
+            <p>用色盘、调色板或 ColorDrop 上色；湿画混合把颜色留在笔尖，像真正的颜料一样过渡。</p>
+          </div>
+          <div class="flow-step reveal" style="--d:.1s">
+            <span class="step-num">03</span>
+            <h3>调整</h3>
+            <p>在图层上叠加调整，改色相、加泛光、做半调；用选择与变形把元素放到准确的位置。</p>
+          </div>
+          <div class="flow-step reveal" style="--d:.15s">
+            <span class="step-num">04</span>
+            <h3>交付</h3>
+            <p>导出 PNG、JPEG、PSD、PDF、TIFF、GIF 或 MP4，带走图层与时间轴；也可以留下整段延时。</p>
+          </div>
+        </div>
+
+        <div class="showcase reveal">
+          <div class="showcase-frame">
+            <span class="showcase-badge"><span class="dot" aria-hidden="true"></span>Speedpaint / 01:20</span>
+            <img id="speedpaint" src="assets/img/canvas.jpg" data-anim-src="assets/img/demo.webp" width="960" height="600" alt="ProCraft 延时演示《Dusk》的片段：从空白画布开始，选择笔刷、铺出晚霞、绘制山丘与松树，最后加上星星和泛光" decoding="async">
+          </div>
+          <div class="showcase-meta">
+            <p><strong>Dusk</strong>，从一张空白画布开始，在 Lenovo Legion Tab 上完成。约 1 分 20 秒，每一笔都是带压感的真实笔触，由演示脚本回放。</p>
+            <a href="https://github.com/bearcraft-studios/procraft#painting" target="_blank" rel="noopener noreferrer">在 GitHub 查看完整演示 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platforms" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="platform-shell reveal">
+          <div class="platform-head">
+            <div>
+              <p class="kicker">04 / 平台支持</p>
+              <h2 id="platforms-title">四块屏幕，<br>同一张画布。</h2>
+            </div>
+            <div class="platform-head-side">
+              <p>Android 平板、Windows、Linux 与 iPad 共享同一个引擎。安装包由项目发布页统一提供，本站不设镜像或代下载渠道。</p>
+              <a class="btn btn-primary" href="/download/">
+                获取 ProCraft
+                <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="platform-rail">
+            <article class="platform-item">
+              <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-tablet"/></svg></span>
+              <h3>Android 平板</h3>
+              <p>Android 8 及以上，优先为平板与压感笔设计。</p>
+              <span class="platform-tag">主力平台 · Beta</span>
+            </article>
+            <article class="platform-item">
+              <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+              <h3>Windows</h3>
+              <p>Windows 11，支持鼠标、数位板与键盘快捷键。</p>
+              <span class="platform-tag">桌面 · Beta</span>
+            </article>
+            <article class="platform-item">
+              <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+              <h3>Linux</h3>
+              <p>主流 x64 发行版；视频与 PDF 依赖 ffmpeg 与 poppler-utils。</p>
+              <span class="platform-tag">桌面 · Beta</span>
+            </article>
+            <article class="platform-item">
+              <span class="platform-icon"><svg class="icon" aria-hidden="true"><use href="#i-tablet"/></svg></span>
+              <h3>iPad</h3>
+              <p>通过侧载工具安装，需要自己的 Apple ID 完成签名。</p>
+              <span class="platform-tag">侧载 · Beta</span>
+            </article>
+          </div>
+
+          <p class="platform-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>安装包由项目发布页统一提供。本站仅做功能介绍与使用说明，不提供镜像、破解或代下载服务。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section open-source" id="open-source" aria-labelledby="opensource-title">
+      <div class="wrap os-grid">
+        <div class="reveal">
+          <p class="kicker">05 / Open source</p>
+          <h2 id="opensource-title">画室的门，<br><span class="accent">一直开着。</span></h2>
+          <p class="os-copy">ProCraft 以 MIT 或 Apache-2.0 双许可开源。Rust 引擎、GPU 渲染器、Android 与桌面界面都在同一个仓库里。你可以读它、改它，也可以把它带到自己的设备上。</p>
+          <div class="os-actions">
+            <a class="btn btn-ghost" href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              浏览 GitHub 仓库
+              <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <p class="os-meta">1.3k+ stars · 156 forks · MIT OR Apache-2.0</p>
+        </div>
+
+        <div class="repo-card reveal" style="--d:.08s">
+          <div class="repo-head">
+            <span class="repo-avatar"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+            <div class="repo-title">
+              <strong>bearcraft-studios / procraft</strong>
+              <span>Public repository · main</span>
+            </div>
+            <a class="repo-ext" href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 打开 ProCraft 仓库"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="repo-stats">
+            <div><b>1.3k+</b><span>Stars</span></div>
+            <div><b>156</b><span>Forks</span></div>
+            <div><b>Rust</b><span>Core engine</span></div>
+          </div>
+<pre class="repo-tree"><code>procraft/
+├─ crates/engine/   <span class="c">文档 · 笔刷 · 笔迹几何</span>
+├─ crates/gpu/      <span class="c">wgpu 图层合成与渲染</span>
+├─ crates/core/     <span class="c">画布会话 · 工具 · 导出</span>
+├─ android/         <span class="c">Kotlin · Jetpack Compose</span>
+├─ desktop/         <span class="c">egui · Windows / Linux</span>
+├─ ios/             <span class="c">SwiftUI · iPad</span>
+└─ plugins/         <span class="c">WGSL 滤镜与 WASM 扩展</span></code></pre>
+          <p class="repo-note">截图与《Dusk》作品来自 ProCraft 开源仓库。插件默认关闭；开启后，它们只能通过你授予的接口改变应用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro reveal">
+          <p class="kicker">06 / FAQ</p>
+          <h2 id="faq-title">关于 ProCraft，<br>你可能想问。</h2>
+          <p>安装、设备、笔刷文件与数据，都在这里。更完整的步骤与排查，放在使用教程里。</p>
+          <a class="link-arrow" href="/docs/">查看完整教程 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="faq-list reveal" style="--d:.08s">
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-1" type="button" aria-expanded="false" aria-controls="faq-a-1">
+              <span>ProCraft 是什么？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+              <div><p>ProCraft 是一款面向 Android 平板、Windows、Linux 与 iPad 的开源绘画应用。它使用自研的 Rust 引擎与 wgpu GPU 渲染器，提供压感笔刷、图层与混合模式、调整、选择与变换、动画辅助，以及仍在开发中的 3D 上色。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-2" type="button" aria-expanded="false" aria-controls="faq-a-2">
+              <span>怎么获取 ProCraft？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <div><p>点击页面中的「获取 ProCraft」，会前往项目发布页。各平台安装包统一放在那里，本站不提供镜像、代下载或其他获取渠道。项目本身免费开源，没有订阅。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-3" type="button" aria-expanded="false" aria-controls="faq-a-3">
+              <span>支持哪些设备与系统？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <div><p>Android 平板需要 Android 8（API 26）或更高版本，通常使用 64 位安装包；较旧的 32 位平板需要对应版本。桌面端支持 Windows 与 Linux。iPad 版本需要通过 AltStore、SideStore 或 Sideloadly 自行签名安装。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-4" type="button" aria-expanded="false" aria-controls="faq-a-4">
+              <span>iPad 安装后为什么 7 天就失效？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <div><p>使用免费 Apple ID 签名的应用有效期为 7 天。AltStore 和 SideStore 可以在设备可达时自动续签；Sideloadly 需要重新连接电脑签名。同一免费账号最多同时安装 3 个这类应用。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-5" type="button" aria-expanded="false" aria-controls="faq-a-5">
+              <span>可以导入 Photoshop、GIMP 或 Krita 笔刷吗？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <div><p>可以。原生 <code>.brush</code>、<code>.brushset</code> 与 <code>.brushlibrary</code> 会完整保留设置；<code>.abr</code>、<code>.gbr</code>、<code>.gih</code>、<code>.vbr</code> 以及 Clip Studio Paint 的笔刷会转换成 ProCraft 笔刷。Krita 的 <code>.kpp</code>、<code>.bundle</code> 需要开启「Krita brushes」插件引擎，才能按 Krita 的方式绘制。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-6" type="button" aria-expanded="false" aria-controls="faq-a-6">
+              <span>有动画和 3D 上色吗？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+              <div><p>动画辅助与页面辅助已经可以使用，并能导出 GIF 或 MP4。3D 上色仍在开发中，方向包括 OBJ / USDZ 模型、贴图集、在网格上直接绘画以及灯光与环境；实际可用范围以当前版本界面为准。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-7" type="button" aria-expanded="false" aria-controls="faq-a-7">
+              <span>我的作品会被上传吗？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
+              <div><p>ProCraft 是本地应用，作品与笔刷保存在你自己的设备上，不会要求账号或云端同步。导出为 PNG、JPEG、PSD、PDF、TIFF、GIF 或 MP4 后，文件由你自行保管与分享。</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" id="faq-q-8" type="button" aria-expanded="false" aria-controls="faq-a-8">
+              <span>遇到问题，去哪里反馈？</span><span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
+              <div><p>在 GitHub 仓库的 Issues 中提交问题，附上设备型号、系统版本、ProCraft 版本、复现步骤与截图。使用教程最后一节也列出了常见问题的检查顺序。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap">
+        <div class="final-panel reveal">
+          <p class="kicker">Ready when you are</p>
+          <h2 id="final-title">下一张空白画布，<br>已经准备好了。</h2>
+          <p class="final-lede">获取 ProCraft，从一条线开始。安装、笔刷与导出的细节，都在教程里。</p>
+          <div class="final-actions">
+            <a class="btn btn-light btn-lg" href="/download/">
+              获取 ProCraft
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="/docs/">阅读使用教程 <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="final-fineprint">v1.0 beta · 开源 · 无订阅 · 本地运行</p>
+          <div class="giant-word" aria-hidden="true">ProCraft</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="ProCraft 首页">
+            <span class="brand-mark"><img src="assets/img/procraft-1024.png" width="1024" height="1024" alt=""></span>
+            <span class="brand-name">ProCraft</span>
+          </a>
+          <p>为触控笔而生的开源绘画工作室。Rust 引擎，GPU 渲染，把画布带到 Android 平板、Windows、Linux 与 iPad。</p>
+          <span class="footer-status"><span class="dot" aria-hidden="true"></span>v1.0 beta · open source</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="#toolkit">工具</a></li>
+            <li><a href="#workflow">工作流</a></li>
+            <li><a href="#platforms">平台支持</a></li>
+            <li><a href="/docs/">使用教程</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft/issues" target="_blank" rel="noopener noreferrer">问题反馈 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft#license" target="_blank" rel="noopener noreferrer">开源许可 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="#why">为什么是 ProCraft</a></li>
+            <li><a href="#open-source">引擎与架构</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><a href="https://github.com/bearcraft-studios/procraft" target="_blank" rel="noopener noreferrer">项目仓库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ProCraft · 本站用于 ProCraft 的介绍与使用说明。ProCraft 为独立开源项目，与 Apple、Google、Adobe 等无官方关联。界面截图与《Dusk》作品来自 ProCraft 开源仓库。</p>
+        <p class="footer-legal">Made with rust + wgpu<br>www.procraft.net.cn</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

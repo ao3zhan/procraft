@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/go/download",
+      "destination": "https://pan.quark.cn/s/bb62d9bff4ba",
+      "permanent": false
+    }
+  ]
+}
